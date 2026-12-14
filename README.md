@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://dank1-pro.github.io/Tenrise-TOPOS/">
-    <img src="assets/repository-cover.webp" alt="Tenrise · TOPOS — языковая модель для баз знаний команд" width="1040">
+    <img src="assets/repository-cover.webp" alt="Tenrise · TOPOS — разреженная языковая модель" width="1040">
   </a>
 </p>
 

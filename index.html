@@ -4,84 +4,125 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="TOPOS — разреженная языковая модель команды Tenrise. Изучите сценарии работы с документацией, результаты испытаний и материалы защиты.">
-  <meta name="theme-color" content="#0c1724">
+  <meta name="theme-color" content="#101c36">
   <meta property="og:type" content="website">
   <meta property="og:title" content="TOPOS — разреженная языковая модель">
   <meta property="og:description" content="Модель команды Tenrise для ответов по внутренним документам. Сценарии, результаты испытаний и материалы защиты.">
   <meta property="og:image" content="https://dank1-pro.github.io/Tenrise-TOPOS/assets/repository-social.jpg">
   <title>TOPOS — разреженная языковая модель | Tenrise</title>
   <style>
+    @font-face {
+      font-family: Golos;
+      src: url("assets/golos-latin.woff2") format("woff2");
+      font-weight: 400 900;
+      font-display: swap;
+      unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
+    }
+    @font-face {
+      font-family: Golos;
+      src: url("assets/golos-cyrillic.woff2") format("woff2");
+      font-weight: 400 900;
+      font-display: swap;
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    }
     :root {
-      color-scheme: dark;
-      --background: #0c1724;
-      --surface: #111f2e;
-      --muted: #aec0d2;
-      --white: #f4f8fc;
+      color-scheme: light;
+      --paper: #f7f3e8;
+      --ink: #192738;
+      --muted: #4a5260;
+      --rule: #cec6b6;
+      --navy: #101c36;
+      --blue: #223f8c;
       --gold: #ffd273;
-      --border: #293a4c;
       --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
-      font: 16px/1.6 system-ui, sans-serif;
+      font: 16px/1.58 Golos, system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; color: var(--white); background: var(--background); }
-    a { color: inherit; text-underline-offset: .25em; }
-    a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    a { color: inherit; text-underline-offset: .24em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
     [hidden] { display: none !important; }
     img { display: block; max-width: 100%; }
     h1, h2, h3, p { margin: 0; }
-    h1, h2, h3 { line-height: 1.06; letter-spacing: -.042em; text-wrap: balance; }
-    h2 { font-size: clamp(2rem, 4.6vw, 3.5rem); font-weight: 620; }
-    h3 { font-size: clamp(1.35rem, 2.5vw, 1.8rem); font-weight: 620; }
+    h1, h2, h3 { line-height: 1.02; letter-spacing: -.052em; }
+    h2 { font-size: clamp(2.15rem, 5vw, 4.5rem); font-weight: 620; }
+    h3 { font-size: clamp(1.35rem, 2.5vw, 1.9rem); font-weight: 600; letter-spacing: -.032em; }
     p { color: var(--muted); }
-    .wrap { width: min(100% - 48px, 1184px); margin-inline: auto; }
-    .site-head { border-bottom: 1px solid var(--border); }
-    .site-head .wrap, .site-foot .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 75px; }
+    .wrap { width: min(100% - 64px, 1232px); margin-inline: auto; }
+    .site-head { background: var(--navy); color: #f9f4e8; }
+    .site-head .wrap, .site-foot .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 68px; }
     .wordmark { display: block; flex-shrink: 0; }
-    .wordmark img { width: 134px; height: auto; }
-    nav { display: flex; align-items: center; gap: clamp(15px, 3vw, 36px); flex-wrap: wrap; }
-    nav a { color: var(--muted); font-size: .92rem; font-weight: 650; text-decoration: none; }
-    nav a:hover { color: var(--white); }
-    .hero { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(40px, 5vw, 72px); }
-    .hero h1 { display: grid; gap: 16px; letter-spacing: normal; text-wrap: initial; }
-    .model-name { font-size: clamp(4.25rem, 8vw, 7.5rem); font-weight: 800; letter-spacing: -.065em; line-height: .88; }
-    .model-type { max-width: 19ch; font-size: clamp(1.9rem, 3.5vw, 3.1rem); font-weight: 580; letter-spacing: -.04em; line-height: 1.05; text-wrap: balance; }
-    .hero-copy > p { margin-top: 24px; max-width: 42ch; font-size: clamp(1rem, 1.6vw, 1.16rem); }
-    .hero-copy .status { padding-left: 12px; border-left: 2px solid var(--gold); font-size: .91rem; }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }
-    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 8px 16px; border-radius: 4px; background: var(--gold); color: #152234; font-weight: 650; text-decoration: none; }
-    .button:hover { background: #ffe2a6; }
-    .contact-link { font-weight: 600; }
-    .model-navigator { min-width: 0; margin: 0; scroll-margin-top: 24px; border-block: 1px solid var(--border); }
-    .model-navigator figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 12px 0; }
-    .model-navigator figcaption span { color: var(--muted); font: .78rem/1.6 var(--mono); }
-    .route-visual { position: relative; width: 100%; min-height: 360px; aspect-ratio: 1.45; display: grid; place-items: center; }
-    .route-art { position: absolute; width: min(81%, 465px); aspect-ratio: 1; pointer-events: none; }
-    .route-art::before, .route-art::after {
-      content: ""; position: absolute; inset: 5%; border: 1px solid #34465b; border-radius: 50%;
+    .wordmark img { width: 124px; height: auto; }
+    nav { display: flex; align-items: center; gap: 8px clamp(16px, 2.4vw, 32px); flex-wrap: wrap; }
+    nav a { color: #e1e6f4; font-size: .89rem; font-weight: 530; text-decoration: none; }
+    nav a:hover { color: var(--gold); }
+    nav a:last-child { color: var(--gold); }
+
+    .hero {
+      display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr);
+      gap: clamp(28px, 6vw, 84px); align-items: center; padding-block: clamp(40px, 5.2vw, 76px);
     }
-    .route-art::after { inset: 15%; border: 1px dashed #34465b; }
-    .route-art img { position: relative; width: 100%; height: 100%; opacity: .89; transition: opacity .24s ease; z-index: 1; }
+    .hero h1 { display: grid; gap: 20px; }
+    .model-name { color: var(--blue); font-size: clamp(4.5rem, 9.55vw, 9rem); font-weight: 820; letter-spacing: -.044em; line-height: .82; }
+    .model-type { max-width: 18ch; font-size: clamp(1.85rem, 3.55vw, 3.35rem); font-weight: 620; letter-spacing: -.053em; line-height: 1.01; }
+    .hero-copy > p { margin-top: 24px; max-width: 41ch; font-size: clamp(1.02rem, 1.55vw, 1.17rem); }
+    .hero-copy .status { padding-left: 12px; border-left: 2px solid #ae622c; color: #75441f; font: .84rem/1.6 var(--mono); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px; }
+    .button {
+      display: inline-flex; min-height: 48px; align-items: center; justify-content: center;
+      padding: 8px 16px; border-radius: 3px; background: var(--blue); color: #fff;
+      font-weight: 620; text-decoration: none; transition: background-color .18s ease;
+    }
+    .button:hover { background: #182e68; }
+    .button:focus-visible { outline-color: var(--ink); }
+    .contact-link { font-weight: 570; }
+
+    .model-navigator {
+      color-scheme: dark; min-width: 0; margin: 0; scroll-margin-top: 16px;
+      background: #152548; color: #f9f6ec; border: 1px solid #14213c; border-radius: 5px;
+      box-shadow: 5px 5px #d9d3c2;
+    }
+    .model-navigator figcaption {
+      display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between;
+      gap: 4px 16px; padding: 12px 16px; border-bottom: 1px solid #425479;
+    }
+    .model-navigator figcaption strong { font-weight: 620; }
+    .model-navigator figcaption span { color: #c3cee9; font: .78rem/1.6 var(--mono); }
+    .route-visual { position: relative; width: 100%; }
+    .route-stage {
+      position: relative; display: grid; place-items: center; height: clamp(272px, 28vw, 380px);
+      background-color: #111f3d;
+      background-image: linear-gradient(#7796d21c 1px, transparent 1px), linear-gradient(90deg, #7796d21c 1px, transparent 1px);
+      background-size: 32px 32px; background-position: center center;
+    }
+    .route-art { position: absolute; width: min(90%, clamp(260px, 26vw, 348px)); aspect-ratio: 1; pointer-events: none; }
+    .route-art::before, .route-art::after { content: ""; position: absolute; inset: 3%; border: 1px solid #5b6d96; border-radius: 50%; }
+    .route-art::after { inset: 14%; border: 1px dashed #5b6d96; }
+    .route-art img { position: relative; width: 100%; height: 100%; z-index: 1; transition: opacity .24s ease; }
     .route-visual[data-route] img { opacity: .43; }
-    .route-links { display: contents; }
+    .route-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #425479; }
     .route-link {
-      position: absolute; z-index: 2; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 10px;
-      background: var(--background); border: 1px solid var(--border); border-radius: 4px; text-decoration: none;
-      font-size: .91rem; font-weight: 560; transition: border-color .16s ease, color .16s ease;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 4px;
+      min-height: 64px; padding: 10px 12px; border-top: 3px solid var(--branch-color); text-decoration: none;
+      color: #f9f6ec; font-size: .85rem; line-height: 1.25; font-weight: 570;
+      transition: background-color .18s ease, color .18s ease;
     }
-    .route-link::before { content: ""; flex: 0 0 7px; height: 7px; background: var(--branch-color); border-radius: 50%; }
-    .route-link:hover, .route-link.is-active { color: var(--branch-color); border-color: var(--branch-color); }
+    .route-link + .route-link { border-left: 1px solid #425479; }
+    .route-link::after { content: "↗" / ""; color: var(--branch-color); font: .9rem/1 var(--mono); }
+    .route-link:hover, .route-link.is-active { color: var(--branch-color); background: #233961; }
+    .route-link:focus-visible { outline-offset: -5px; outline-color: var(--branch-color); }
     .route-link[data-route="overview"], .route-visual[data-route="overview"] { --branch-color: #ffd273; --branch-angle: -144deg; --branch-reach: 36%; }
     .route-link[data-route="principle"], .route-visual[data-route="principle"] { --branch-color: #76ddba; --branch-angle: -42deg; --branch-reach: 39%; }
     .route-link[data-route="results"], .route-visual[data-route="results"] { --branch-color: #ff9a79; --branch-angle: 136deg; --branch-reach: 42%; }
-    .route-link[data-route="materials"], .route-visual[data-route="materials"] { --branch-color: #93afff; --branch-angle: 35deg; --branch-reach: 35%; }
-    .route-link[data-route="overview"], .route-link[data-route="results"] { left: 0; }
-    .route-link[data-route="principle"], .route-link[data-route="materials"] { right: 0; }
-    .route-link[data-route="overview"], .route-link[data-route="principle"] { top: 10%; }
-    .route-link[data-route="results"], .route-link[data-route="materials"] { bottom: 10%; }
-    .route-ray { position: absolute; z-index: 2; left: 50%; top: 50%; width: var(--branch-reach, 40%); height: 2px; opacity: 0; transform-origin: left center; transform: rotate(var(--branch-angle, 0deg)); background: var(--branch-color); }
-    .route-lens { position: absolute; z-index: 3; left: 50%; top: 50%; width: var(--branch-reach, 40%); height: 0; opacity: 0; transform-origin: left center; transform: rotate(var(--branch-angle, 0deg)); }
+    .route-link[data-route="materials"], .route-visual[data-route="materials"] { --branch-color: #a1b6ff; --branch-angle: 35deg; --branch-reach: 35%; }
+    .route-ray, .route-lens {
+      position: absolute; left: 50%; top: 50%; width: var(--branch-reach, 40%); opacity: 0;
+      transform-origin: left center; transform: rotate(var(--branch-angle, 0deg));
+    }
+    .route-ray { z-index: 2; height: 2px; background: var(--branch-color); }
+    .route-lens { z-index: 3; height: 0; }
     .route-lens::after {
-      content: ""; position: absolute; right: 0; top: 0; width: 44px; height: 44px;
+      content: ""; position: absolute; right: 0; top: 0; width: 48px; height: 48px;
       transform: translate(50%, -50%); border: 1px solid #dfeeffb3; border-radius: 50%;
       background: linear-gradient(155deg, #f1f7ff26, transparent 54%, #f1f7ff12);
       box-shadow: inset 0 0 0 2px #cddfff20;
@@ -98,77 +139,123 @@
       24% { opacity: 1; }
       to { transform: rotate(var(--branch-angle)) translateX(0); opacity: 1; }
     }
-    .query-readout { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 12px; min-height: 52px; padding: 12px; border-top: 1px solid var(--border); font: .86rem/1.55 var(--mono); }
+    .query-readout {
+      display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 12px;
+      min-height: 48px; padding: 12px 16px; border-top: 1px solid #425479;
+      background: var(--navy); font: .85rem/1.55 var(--mono);
+    }
     .query-readout > span { color: var(--gold); }
-    .query-readout output { color: var(--muted); }
-    .section { padding-block: clamp(48px, 6vw, 80px); scroll-margin-top: 20px; border-top: 1px solid var(--border); }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px 40px; margin-bottom: 28px; }
+    .query-readout output { color: #d6def2; }
+
+    .section { padding-block: clamp(48px, 6.7vw, 96px); border-top: 1px solid var(--rule); scroll-margin-top: 0; }
+    .branch { --branch-ink: #825416; --branch-rule: #c39b54; }
+    .branch .section-head h2::before {
+      content: ""; display: block; width: 40px; height: 4px; margin-bottom: 16px; background: var(--branch-rule);
+    }
+    .section-head { margin-bottom: 28px; }
     .section-head p { max-width: 43ch; }
-    .overview, .research { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(24px, 5vw, 62px); align-items: start; }
-    .overview-text > p { max-width: 48ch; font-size: 1.08rem; }
-    .demo, .principle-graphic { margin: 0; padding: clamp(16px, 3vw, 28px); border: 1px solid var(--border); border-radius: 4px; background: var(--surface); }
-    .demo figcaption, .principle-graphic figcaption { margin-bottom: 12px; color: var(--muted); font: .82rem/1.6 var(--mono); }
-    .choices { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; margin: 0 0 16px; padding: 0 0 12px; border: 0; border-bottom: 1px solid var(--border); }
+    .overview, .research, .team-layout {
+      display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr);
+      gap: clamp(24px, 6vw, 84px); align-items: start;
+    }
+    .overview .section-head { margin-bottom: 20px; }
+    .overview-text p { max-width: 41ch; font-size: 1.08rem; }
+    .overview-text p + p { margin-top: 16px; }
+    .demo, .principle-graphic {
+      margin: 0; padding: clamp(16px, 3vw, 28px); border: 1px solid var(--branch-rule);
+      border-radius: 3px; background: #fff8e6;
+    }
+    .demo figcaption, .principle-graphic figcaption { margin-bottom: 12px; color: var(--branch-ink); font: .83rem/1.6 var(--mono); }
+    .choices {
+      display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; margin: 0 0 16px;
+      padding: 0 0 12px; border: 0; border-bottom: 1px solid var(--rule);
+    }
     .choices legend { padding: 0; }
     .choices label { position: relative; display: grid; }
     .choices input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-    .choices label span { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 4px; color: var(--muted); font-weight: 550; font-size: .87rem; }
-    .choices label:hover span { color: var(--white); }
-    .choices input:checked + span { color: var(--white); border-color: var(--gold); }
-    .choices input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
-    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .demo p { margin: 0; }
-    .demo p + p { margin-top: 16px; }
-    .demo p span { display: block; margin-bottom: 4px; color: var(--white); font-size: .9rem; font-weight: 650; }
-    .demo .source { padding: 8px 12px; border-left: 2px solid var(--gold); background: var(--background); }
-    .principle-text > p { max-width: 43ch; font-size: 1.08rem; }
-    .principle-text > p + p { margin-top: 16px; }
-    .model-blocks { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-block: 20px; }
-    .model-blocks span { height: 22px; background: var(--background); border: 1px solid #4b5c6e; border-radius: 2px; transition: background-color .18s ease, border-color .18s ease; }
-    .model-blocks .used, .principle-graphic[data-mode="dense"] .model-blocks span { background: var(--gold); border-color: var(--gold); }
-    .research .stat { color: var(--gold); font: 600 clamp(3.2rem, 6vw, 5rem)/.92 var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
-    .research .stat-label { margin-top: 8px; color: var(--white); font-weight: 700; }
-    .research-summary { margin-top: 15px; }
-    .research-summary a { display: inline-block; margin-top: 13px; color: var(--white); }
-    .research-note { padding: 0 0 0 21px; border-left: 2px solid #46617c; }
-    .research-note h3 { font-size: 1.26rem; letter-spacing: -.015em; }
-    .research-note p { margin-top: 9px; }
-    .research-note p + h3 { margin-top: 19px; }
-    .team-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(25px, 4vw, 64px); align-items: start; }
-    .team-layout p { margin-top: 15px; max-width: 40ch; }
-    .people { display: grid; grid-template-columns: repeat(2, 1fr); margin: 0; }
-    .people div { padding: 12px 14px 15px 0; border-top: 1px solid var(--border); }
-    .people dt { font-weight: 720; }
-    .people dd { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
-    .formats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); }
-    .format { display: flex; flex-direction: column; align-items: flex-start; }
-    .format img { width: 100%; height: auto; aspect-ratio: 16 / 9; margin-bottom: 20px; border: 1px solid var(--border); border-radius: 4px; }
-    .format .type { margin-bottom: 8px; color: var(--muted); font: .82rem/1.6 var(--mono); }
-    .format p { margin: 12px 0 20px; }
-    .format .actions { margin-top: auto; gap: 10px 16px; }
-    .callout { display: flex; justify-content: space-between; gap: 24px; align-items: end; }
-    .callout p { max-width: 52ch; margin-top: 14px; }
-    .site-foot { border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
-    .site-foot a { text-decoration: none; }
-    @media (max-width: 840px) {
-      .hero { grid-template-columns: 1fr; }
-      .model-navigator { width: 100%; max-width: 660px; }
-      .section-head, .callout { align-items: start; flex-direction: column; }
-      .overview, .research { grid-template-columns: 1fr; }
+    .choices label span {
+      display: inline-flex; align-items: center; min-height: 40px; padding: 4px 8px; border: 1px solid var(--rule);
+      border-radius: 3px; color: var(--muted); font-weight: 530; font-size: .87rem;
     }
-    @media (max-width: 570px) {
+    .choices label:hover span, .choices input:checked + span { color: var(--ink); border-color: var(--branch-ink); }
+    .choices input:checked + span { background: var(--selection); }
+    .choices input:focus-visible + span { outline: 2px solid var(--branch-ink); outline-offset: 2px; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .demo { --selection: #fbebbd; }
+    .demo p + p { margin-top: 16px; }
+    .demo p span { display: block; margin-bottom: 4px; color: var(--branch-ink); font: 500 .85rem/1.6 var(--mono); }
+    .demo .source { padding: 8px 12px; border-left: 2px solid var(--branch-rule); background: #f7efdb; }
+
+    #principle { background: #e1eee5; --branch-ink: #205845; --branch-rule: #4c9a7e; --rule: #b7cfc2; }
+    .principle-graphic { background: #f0f7ef; --selection: #d7eddf; }
+    .model-blocks { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-block: 20px; }
+    .model-blocks span { height: 24px; background: #e1eee5; border: 1px solid #93b4a4; border-radius: 2px; transition: background-color .18s ease, border-color .18s ease; }
+    .model-blocks .used, .principle-graphic[data-mode="dense"] .model-blocks span { background: #2f7861; border-color: #2f7861; }
+
+    #results { background: #f8ede3; --branch-ink: #813b28; --branch-rule: #bd6b52; --rule: #dfc5b7; }
+    .research .stat {
+      color: var(--branch-ink); font: 610 clamp(4rem, 8vw, 7rem)/.87 Golos, system-ui, sans-serif;
+      font-variant-numeric: tabular-nums; letter-spacing: -.075em;
+    }
+    .research .stat-label { margin-top: 8px; color: var(--ink); font-weight: 620; }
+    .research-summary { margin-top: 12px; max-width: 40ch; }
+    .energy { margin: 0; padding: 0 0 16px; }
+    .energy figcaption { margin-bottom: 12px; color: var(--ink); font-weight: 620; }
+    .energy-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 4px; margin-bottom: 12px; }
+    .energy-row dt { color: var(--muted); font-size: .9rem; }
+    .energy-row dd { margin: 0; color: var(--branch-ink); font: 600 .9rem/1.6 var(--mono); white-space: nowrap; }
+    .energy-row::after {
+      content: ""; grid-column: 1 / -1; height: 8px;
+      background: linear-gradient(to right, var(--branch-rule) 0 var(--energy-share), #eed8cc var(--energy-share) 100%);
+    }
+    .energy p { font: .82rem/1.6 var(--mono); }
+    .research-note { display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); gap: 8px clamp(24px, 6vw, 84px); padding-top: 20px; margin-top: 24px; border-top: 1px solid var(--rule); }
+    .research-note h3 { font-size: 1.28rem; }
+
+    #materials { background: #172848; --ink: #f9f5ea; --muted: #d0daec; --rule: #485c80; --branch-rule: #a1b6ff; color: var(--ink); }
+    .formats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 64px); }
+    .format { display: flex; flex-direction: column; align-items: flex-start; }
+    .format img { width: 100%; height: auto; aspect-ratio: 16 / 9; margin-bottom: 20px; border: 1px solid var(--rule); border-radius: 3px; }
+    .format .type { margin-bottom: 8px; color: #b9c9ff; font: .82rem/1.6 var(--mono); }
+    .format p { margin: 12px 0 20px; }
+    .format .actions { margin-top: auto; gap: 12px 16px; }
+    .format .button { background: #f6f1e5; color: #14213d; }
+    .format .button:hover { background: #dce5ff; }
+
+    .team-layout p { margin-top: 16px; max-width: 40ch; }
+    .people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+    .people div { padding: 12px 12px 16px 0; border-top: 1px solid var(--rule); }
+    .people dt { font-weight: 620; }
+    .people dd { margin: 4px 0 0; color: var(--muted); font-size: .91rem; }
+    #contact { background: #e0e8ff; --rule: #b7c5e0; }
+    .callout { display: flex; justify-content: space-between; gap: 24px; align-items: end; }
+    .callout p { max-width: 50ch; margin-top: 16px; }
+    .site-foot { background: var(--navy); color: #d6def2; font-size: .88rem; }
+    .site-foot a { text-decoration: none; }
+
+    @media (max-width: 940px) {
+      .route-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .route-link { min-height: 44px; align-items: center; }
+      .route-link:nth-child(odd) { border-left: 0; }
+      .route-art { width: min(85%, 280px); }
+    }
+    @media (max-width: 740px) {
+      .hero, .overview, .research, .research-note, .team-layout { grid-template-columns: 1fr; }
+      .hero { align-items: start; }
+      .model-name { font-size: clamp(4.4rem, 15vw, 7.5rem); }
+      .model-navigator { max-width: 640px; }
+      .route-stage { height: clamp(268px, 58vw, 348px); }
+      .route-art { width: min(90%, clamp(232px, 54vw, 296px)); }
+      .callout { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 560px) {
       .wrap { width: calc(100% - 32px); }
-      .site-head .wrap { align-items: flex-start; flex-direction: column; padding-block: 16px; gap: 13px; }
-      .wordmark img { width: 112px; }
-      nav { gap: 12px 20px; }
-      .team-layout, .formats { grid-template-columns: 1fr; }
-      .model-navigator figcaption { padding-bottom: 4px; }
-      .route-visual { min-height: 0; aspect-ratio: auto; }
-      .route-art { position: relative; width: min(93%, 340px); }
-      .route-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; padding: 4px 0 12px; }
-      .route-link { position: static; padding-inline: 8px; }
-      .query-readout { min-height: 68px; }
-      .site-foot .wrap { align-items: flex-start; flex-direction: column; padding-block: 14px; gap: 3px; }
+      .site-head .wrap { align-items: flex-start; flex-direction: column; padding-block: 12px; gap: 8px; }
+      .wordmark img { width: 104px; }
+      nav { gap: 8px 16px; }
+      .formats { grid-template-columns: 1fr; }
+      .query-readout { min-height: 64px; }
+      .site-foot .wrap { align-items: flex-start; flex-direction: column; padding-block: 12px; gap: 4px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -191,12 +278,12 @@
       </nav>
     </div>
   </header>
-  <main class="wrap">
-    <div class="hero">
+  <main>
+    <div class="hero wrap">
       <div class="hero-copy">
         <h1><span class="model-name">TOPOS</span>
           <span class="model-type">Разреженная языковая модель</span></h1>
-        <p>Команда Tenrise разрабатывает TOPOS для ответов по внутренним документам. Цель проекта — сократить объём вычислений при обработке запроса и сохранить качество ответов.</p>
+        <p>Tenrise разрабатывает модель для ответов по внутренним документам. Мы хотим сократить объём вычислений на запрос и сохранить качество ответов.</p>
         <p class="status">Обучили опытную модель mT-0.</p>
         <div class="actions">
           <a class="button" href="#model-navigator">Исследовать модель ↓</a>
@@ -204,12 +291,14 @@
         </div>
       </div>
       <figure class="model-navigator" id="model-navigator" aria-labelledby="model-nav-caption">
-        <figcaption id="model-nav-caption"><strong>Карта TOPOS</strong><span>Выберите, что хотите узнать</span></figcaption>
+        <figcaption id="model-nav-caption"><strong>Карта рукавов TOPOS</strong><span>Выберите маршрут</span></figcaption>
         <div class="route-visual">
-          <div class="route-art" aria-hidden="true">
-            <img src="assets/topos-navigator.webp" width="840" height="840" alt="" fetchpriority="high">
-            <span class="route-ray"></span>
-            <span class="route-lens"></span>
+          <div class="route-stage" aria-hidden="true">
+            <div class="route-art">
+              <img src="assets/topos-navigator.webp" width="840" height="840" alt="" fetchpriority="high">
+              <span class="route-ray"></span>
+              <span class="route-lens"></span>
+            </div>
           </div>
           <div class="route-links">
             <a class="route-link" data-route="overview" data-query="Что делает TOPOS?" href="#presentation">Задачи</a>
@@ -221,12 +310,12 @@
         <div class="query-readout" hidden aria-hidden="true"><span>Запрос ›</span><output>Ожидает выбора на карте</output></div>
       </figure>
     </div>
-    <section class="section" id="presentation" aria-labelledby="presentation-title">
-      <div class="section-head">
-        <h2 id="presentation-title" tabindex="-1">Ответы по документации</h2>
-      </div>
-      <div class="overview">
+    <section class="section branch" id="presentation" aria-labelledby="presentation-title">
+      <div class="overview wrap">
         <div class="overview-text">
+          <div class="section-head">
+            <h2 id="presentation-title" tabindex="-1">Ответы по документации</h2>
+          </div>
           <p>TOPOS рассчитан на ситуации, когда ответ уже есть в базе знаний команды. Сотрудник задаёт вопрос обычным языком и получает краткий ответ со ссылкой на документ, по которому его можно проверить.</p>
         </div>
         <figure class="demo">
@@ -258,12 +347,12 @@
       </div>
     </section>
 
-    <section class="section" id="principle" aria-labelledby="principle-title">
-      <div class="section-head">
-        <h2 id="principle-title" tabindex="-1">Как работает разреженность</h2>
-      </div>
-      <div class="overview">
-        <div class="principle-text">
+    <section class="section branch" id="principle" aria-labelledby="principle-title">
+      <div class="overview wrap">
+        <div class="overview-text">
+          <div class="section-head">
+            <h2 id="principle-title" tabindex="-1">Как работает разреженность</h2>
+          </div>
           <p>Плотная модель использует все блоки на каждом шаге обработки. Разреженная задействует часть блоков в зависимости от входных данных.</p>
           <p>Мы проверяем, сколько вычислений можно сэкономить при заданном качестве ответа.</p>
         </div>
@@ -284,16 +373,30 @@
       </div>
     </section>
 
-    <section class="section" id="results" aria-labelledby="results-title">
-      <div class="section-head">
-        <h2 id="results-title" tabindex="-1">Результаты испытаний</h2>
-      </div>
-      <div class="research">
-        <div>
-          <p class="stat">46</p>
-          <p class="stat-label">испытаний на исследовательском стенде</p>
-          <p class="research-summary">На Mac M2 экономичный режим снизил расход энергии на слово обучения с 3,18 до 0,26 мДж в отдельном эксперименте. В сравнении качества опытная TOPOS пока уступила базовым моделям.</p>
-          <p class="research-summary"><a href="#materials">Подробнее в презентациях проекта</a></p>
+    <section class="section branch" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="results-title" tabindex="-1">Результаты испытаний</h2>
+        </div>
+        <div class="research">
+          <div>
+            <p class="stat">46</p>
+            <p class="stat-label">испытаний на исследовательском стенде</p>
+            <p class="research-summary">В сравнении качества опытная TOPOS пока уступила базовым моделям.</p>
+            <p class="research-summary"><a href="#materials">Подробнее в презентациях проекта</a></p>
+          </div>
+          <figure class="energy">
+            <figcaption>Расход энергии на слово обучения</figcaption>
+            <dl>
+              <div class="energy-row" style="--energy-share:100%">
+                <dt>Обычный режим</dt><dd>3,18 мДж</dd>
+              </div>
+              <div class="energy-row" style="--energy-share:8.18%">
+                <dt>Экономичный режим</dt><dd>0,26 мДж</dd>
+              </div>
+            </dl>
+            <p>Отдельный эксперимент на Mac M2</p>
+          </figure>
         </div>
         <div class="research-note">
           <h3>Следующий этап</h3>
@@ -302,54 +405,60 @@
       </div>
     </section>
 
-    <section class="section" id="materials" aria-labelledby="materials-title">
-      <div class="section-head">
-        <h2 id="materials-title" tabindex="-1">Презентации проекта</h2>
-      </div>
-      <div class="formats">
-        <article class="format">
-          <img src="assets/short-preview.webp" width="960" height="540" loading="lazy" alt="Обложка очной презентации АГУ">
-          <span class="type">Очная защита</span>
-          <h3>Короткая версия АГУ</h3>
-          <p>Шесть слайдов о модели, испытаниях и планах команды. В анимации есть финальный кадр с контактами.</p>
-          <div class="actions">
-            <a class="button" href="presentations/TOPOS-animation-AGU.html">Открыть короткую версию</a>
-            <a class="contact-link" href="presentations/TOPOS-static-AGU.pdf" aria-label="Очная презентация в PDF">PDF</a>
-          </div>
-        </article>
-        <article class="format">
-          <img src="assets/full-preview.webp" width="960" height="540" loading="lazy" alt="Обложка полной заочной презентации TOPOS">
-          <span class="type">Заочная экспертиза</span>
-          <h3>Полная презентация TOPOS</h3>
-          <p>Подробный показ проекта с примерами работы модели, исследовательскими результатами и историей команды.</p>
-          <div class="actions">
-            <a class="button" href="TOPOS_Теплоухов.html">Открыть полную версию</a>
-            <a class="contact-link" href="TOPOS_Теплоухов.pdf" aria-label="Полная презентация в PDF">PDF</a>
-            <a class="contact-link" href="TOPOS_Теплоухов.pptx">PowerPoint</a>
-          </div>
-        </article>
+    <section class="section branch" id="materials" aria-labelledby="materials-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="materials-title" tabindex="-1">Презентации проекта</h2>
+        </div>
+        <div class="formats">
+          <article class="format">
+            <img src="assets/short-preview.webp" width="960" height="540" loading="lazy" alt="Обложка очной презентации АГУ">
+            <span class="type">Очная защита</span>
+            <h3>Короткая версия АГУ</h3>
+            <p>Шесть слайдов о модели, испытаниях и планах команды. В анимации есть финальный кадр с контактами.</p>
+            <div class="actions">
+              <a class="button" href="presentations/TOPOS-animation-AGU.html">Открыть короткую версию</a>
+              <a class="contact-link" href="presentations/TOPOS-static-AGU.pdf" aria-label="Очная презентация в PDF">PDF</a>
+            </div>
+          </article>
+          <article class="format">
+            <img src="assets/full-preview.webp" width="960" height="540" loading="lazy" alt="Обложка полной заочной презентации TOPOS">
+            <span class="type">Заочная экспертиза</span>
+            <h3>Полная презентация TOPOS</h3>
+            <p>Подробный показ проекта с примерами работы модели, исследовательскими результатами и историей команды.</p>
+            <div class="actions">
+              <a class="button" href="TOPOS_Теплоухов.html">Открыть полную версию</a>
+              <a class="contact-link" href="TOPOS_Теплоухов.pdf" aria-label="Полная презентация в PDF">PDF</a>
+              <a class="contact-link" href="TOPOS_Теплоухов.pptx">PowerPoint</a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="section team-layout" id="team" aria-labelledby="team-title">
-      <div>
-        <h2 id="team-title">Команда Tenrise</h2>
-        <p>Мы строим продуктовую компанию на основе исследовательской работы в Адыгейском государственном университете. TOPOS — наш первый проект. Наставник — Семён Теплоухов.</p>
+    <section class="section" id="team" aria-labelledby="team-title">
+      <div class="team-layout wrap">
+        <div>
+          <h2 id="team-title">Команда Tenrise</h2>
+          <p>Мы строим продуктовую компанию на основе исследовательской работы в Адыгейском государственном университете. TOPOS — наш первый проект. Наставник — Семён Теплоухов.</p>
+        </div>
+        <dl class="people">
+          <div><dt>Артём Щудро</dt><dd>Руководитель проекта и эксперименты</dd></div>
+          <div><dt>Валерий Шевцов</dt><dd>Разработка и оптимизация</dd></div>
+          <div><dt>Даниил Григорьев</dt><dd>Данные и инфраструктура</dd></div>
+          <div><dt>Анастасия Трикиди</dt><dd>Право и лицензии</dd></div>
+        </dl>
       </div>
-      <dl class="people">
-        <div><dt>Артём Щудро</dt><dd>Руководитель проекта и эксперименты</dd></div>
-        <div><dt>Валерий Шевцов</dt><dd>Разработка и оптимизация</dd></div>
-        <div><dt>Даниил Григорьев</dt><dd>Данные и инфраструктура</dd></div>
-        <div><dt>Анастасия Трикиди</dt><dd>Право и лицензии</dd></div>
-      </dl>
     </section>
 
-    <section class="section callout" id="contact" aria-labelledby="contact-title">
-      <div>
-        <h2 id="contact-title">Вопросы о TOPOS</h2>
-        <p>Напишите нам, если хотите обсудить модель, результаты испытаний или применение TOPOS в вашей команде.</p>
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="callout wrap">
+        <div>
+          <h2 id="contact-title">Вопросы о TOPOS</h2>
+          <p>Напишите нам, если хотите обсудить модель, результаты испытаний или применение TOPOS в вашей команде.</p>
+        </div>
+        <a class="button" href="mailto:artshchudro10@mail.ru">Связь с командой</a>
       </div>
-      <a class="button" href="mailto:artshchudro10@mail.ru">Связь с командой</a>
     </section>
   </main>
 
