@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="TOPOS — разреженная языковая модель команды Tenrise. Изучите сценарии работы с документацией, результаты испытаний и материалы защиты.">
-  <meta name="theme-color" content="#0a1828">
+  <meta name="theme-color" content="#0c1724">
   <meta property="og:type" content="website">
   <meta property="og:title" content="TOPOS — разреженная языковая модель">
   <meta property="og:description" content="Модель команды Tenrise для ответов по внутренним документам. Сценарии, результаты испытаний и материалы защиты.">
@@ -13,23 +13,25 @@
   <style>
     :root {
       color-scheme: dark;
-      --background: #0a1624;
-      --surface: #101f30;
+      --background: #0c1724;
+      --surface: #111f2e;
       --muted: #aec0d2;
       --white: #f4f8fc;
       --gold: #ffd273;
-      --border: #2a4057;
+      --border: #293a4c;
+      --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
       font: 16px/1.6 system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
     body { margin: 0; color: var(--white); background: var(--background); }
     a { color: inherit; text-underline-offset: .25em; }
     a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    [hidden] { display: none !important; }
     img { display: block; max-width: 100%; }
     h1, h2, h3, p { margin: 0; }
     h1, h2, h3 { line-height: 1.06; letter-spacing: -.042em; text-wrap: balance; }
-    h2 { font-size: clamp(2.2rem, 5vw, 4.1rem); }
-    h3 { font-size: clamp(1.35rem, 2.5vw, 2rem); }
+    h2 { font-size: clamp(2rem, 4.6vw, 3.5rem); font-weight: 620; }
+    h3 { font-size: clamp(1.35rem, 2.5vw, 1.8rem); font-weight: 620; }
     p { color: var(--muted); }
     .wrap { width: min(100% - 48px, 1184px); margin-inline: auto; }
     .site-head { border-bottom: 1px solid var(--border); }
@@ -39,34 +41,92 @@
     nav { display: flex; align-items: center; gap: clamp(15px, 3vw, 36px); flex-wrap: wrap; }
     nav a { color: var(--muted); font-size: .92rem; font-weight: 650; text-decoration: none; }
     nav a:hover { color: var(--white); }
-    .hero { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(26px, 5vw, 72px); align-items: center; padding-block: clamp(43px, 6vw, 83px); }
-    .hero h1 { display: grid; gap: 14px; letter-spacing: normal; text-wrap: initial; }
-    .model-name { color: var(--white); font-size: clamp(4.4rem, 8.7vw, 8rem); font-weight: 850; letter-spacing: -.062em; line-height: .84; }
-    .model-type { color: var(--gold); max-width: 19ch; font-size: clamp(1.95rem, 3.65vw, 3.35rem); font-weight: 720; letter-spacing: -.037em; line-height: 1.05; text-wrap: balance; }
-    .hero p { margin-top: 19px; max-width: 43ch; font-size: clamp(1.04rem, 1.7vw, 1.22rem); }
-    .hero .status { padding-left: 12px; margin-top: 24px; border-left: 2px solid #7289a2; font-size: .91rem; }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: 29px; }
-    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 9px 16px; border-radius: 6px; background: var(--gold); color: #152234; font-weight: 750; text-decoration: none; }
+    .hero { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(40px, 5vw, 72px); }
+    .hero h1 { display: grid; gap: 16px; letter-spacing: normal; text-wrap: initial; }
+    .model-name { font-size: clamp(4.25rem, 8vw, 7.5rem); font-weight: 800; letter-spacing: -.065em; line-height: .88; }
+    .model-type { max-width: 19ch; font-size: clamp(1.9rem, 3.5vw, 3.1rem); font-weight: 580; letter-spacing: -.04em; line-height: 1.05; text-wrap: balance; }
+    .hero-copy > p { margin-top: 24px; max-width: 42ch; font-size: clamp(1rem, 1.6vw, 1.16rem); }
+    .hero-copy .status { padding-left: 12px; border-left: 2px solid var(--gold); font-size: .91rem; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 8px 16px; border-radius: 4px; background: var(--gold); color: #152234; font-weight: 650; text-decoration: none; }
     .button:hover { background: #ffe2a6; }
-    .contact-link { font-weight: 670; }
-    .hero-art { margin: 0; overflow: hidden; min-width: 0; border: 1px solid var(--border); border-radius: 14px; background: #0a1828; }
-    .hero-art img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-    .section { padding-block: clamp(52px, 8vw, 95px); scroll-margin-top: 20px; border-top: 1px solid var(--border); }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px 42px; margin-bottom: 25px; }
+    .contact-link { font-weight: 600; }
+    .model-navigator { min-width: 0; margin: 0; scroll-margin-top: 24px; border-block: 1px solid var(--border); }
+    .model-navigator figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 12px 0; }
+    .model-navigator figcaption span { color: var(--muted); font: .78rem/1.6 var(--mono); }
+    .route-visual { position: relative; width: 100%; min-height: 360px; aspect-ratio: 1.45; display: grid; place-items: center; }
+    .route-art { position: absolute; width: min(81%, 465px); aspect-ratio: 1; pointer-events: none; }
+    .route-art::before, .route-art::after {
+      content: ""; position: absolute; inset: 5%; border: 1px solid #34465b; border-radius: 50%;
+    }
+    .route-art::after { inset: 15%; border: 1px dashed #34465b; }
+    .route-art img { position: relative; width: 100%; height: 100%; opacity: .89; transition: opacity .24s ease; z-index: 1; }
+    .route-visual[data-route] img { opacity: .43; }
+    .route-links { display: contents; }
+    .route-link {
+      position: absolute; z-index: 2; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 10px;
+      background: var(--background); border: 1px solid var(--border); border-radius: 4px; text-decoration: none;
+      font-size: .91rem; font-weight: 560; transition: border-color .16s ease, color .16s ease;
+    }
+    .route-link::before { content: ""; flex: 0 0 7px; height: 7px; background: var(--branch-color); border-radius: 50%; }
+    .route-link:hover, .route-link.is-active { color: var(--branch-color); border-color: var(--branch-color); }
+    .route-link[data-route="overview"], .route-visual[data-route="overview"] { --branch-color: #ffd273; --branch-angle: -144deg; --branch-reach: 36%; }
+    .route-link[data-route="principle"], .route-visual[data-route="principle"] { --branch-color: #76ddba; --branch-angle: -42deg; --branch-reach: 39%; }
+    .route-link[data-route="results"], .route-visual[data-route="results"] { --branch-color: #ff9a79; --branch-angle: 136deg; --branch-reach: 42%; }
+    .route-link[data-route="materials"], .route-visual[data-route="materials"] { --branch-color: #93afff; --branch-angle: 35deg; --branch-reach: 35%; }
+    .route-link[data-route="overview"], .route-link[data-route="results"] { left: 0; }
+    .route-link[data-route="principle"], .route-link[data-route="materials"] { right: 0; }
+    .route-link[data-route="overview"], .route-link[data-route="principle"] { top: 10%; }
+    .route-link[data-route="results"], .route-link[data-route="materials"] { bottom: 10%; }
+    .route-ray { position: absolute; z-index: 2; left: 50%; top: 50%; width: var(--branch-reach, 40%); height: 2px; opacity: 0; transform-origin: left center; transform: rotate(var(--branch-angle, 0deg)); background: var(--branch-color); }
+    .route-lens { position: absolute; z-index: 3; left: 50%; top: 50%; width: var(--branch-reach, 40%); height: 0; opacity: 0; transform-origin: left center; transform: rotate(var(--branch-angle, 0deg)); }
+    .route-lens::after {
+      content: ""; position: absolute; right: 0; top: 0; width: 44px; height: 44px;
+      transform: translate(50%, -50%); border: 1px solid #dfeeffb3; border-radius: 50%;
+      background: linear-gradient(155deg, #f1f7ff26, transparent 54%, #f1f7ff12);
+      box-shadow: inset 0 0 0 2px #cddfff20;
+      backdrop-filter: brightness(1.6) saturate(1.35);
+    }
+    .route-visual.is-traveling .route-ray { animation: trace .36s ease-out both; }
+    .route-visual.is-traveling .route-lens { animation: lens-travel .36s ease-out both; }
+    @keyframes trace {
+      from { transform: rotate(var(--branch-angle)) scaleX(0); opacity: 0; }
+      to { transform: rotate(var(--branch-angle)) scaleX(1); opacity: 1; }
+    }
+    @keyframes lens-travel {
+      from { transform: rotate(var(--branch-angle)) translateX(-100%); opacity: 0; }
+      24% { opacity: 1; }
+      to { transform: rotate(var(--branch-angle)) translateX(0); opacity: 1; }
+    }
+    .query-readout { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 12px; min-height: 52px; padding: 12px; border-top: 1px solid var(--border); font: .86rem/1.55 var(--mono); }
+    .query-readout > span { color: var(--gold); }
+    .query-readout output { color: var(--muted); }
+    .section { padding-block: clamp(48px, 6vw, 80px); scroll-margin-top: 20px; border-top: 1px solid var(--border); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px 40px; margin-bottom: 28px; }
     .section-head p { max-width: 43ch; }
     .overview, .research { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(24px, 5vw, 62px); align-items: start; }
     .overview-text > p { max-width: 48ch; font-size: 1.08rem; }
-    .scenarios { margin: 22px 0 0; padding: 0; list-style: none; }
-    .scenarios li { padding: 10px 0; border-bottom: 1px solid var(--border); color: var(--muted); }
-    .scenarios li:first-child { border-top: 1px solid var(--border); }
-    .scenarios strong { display: inline-block; margin-right: 6px; color: var(--white); }
-    .demo { margin: 0; padding: clamp(19px, 3.4vw, 33px); border: 1px solid #46617c; border-radius: 12px; background: var(--surface); }
-    .demo figcaption { margin: 0 0 13px; padding-bottom: 12px; border-bottom: 1px solid var(--border); color: var(--gold); font-weight: 720; }
+    .demo, .principle-graphic { margin: 0; padding: clamp(16px, 3vw, 28px); border: 1px solid var(--border); border-radius: 4px; background: var(--surface); }
+    .demo figcaption, .principle-graphic figcaption { margin-bottom: 12px; color: var(--muted); font: .82rem/1.6 var(--mono); }
+    .choices { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; margin: 0 0 16px; padding: 0 0 12px; border: 0; border-bottom: 1px solid var(--border); }
+    .choices legend { padding: 0; }
+    .choices label { position: relative; display: grid; }
+    .choices input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+    .choices label span { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 4px; color: var(--muted); font-weight: 550; font-size: .87rem; }
+    .choices label:hover span { color: var(--white); }
+    .choices input:checked + span { color: var(--white); border-color: var(--gold); }
+    .choices input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .demo p { margin: 0; }
-    .demo p + p { margin-top: 14px; }
-    .demo span { display: block; margin-bottom: 2px; color: var(--white); font-size: .9rem; font-weight: 720; }
-    .demo .source { padding: 10px 13px; border-left: 2px solid var(--gold); background: #0a1624; }
-    .research .stat { color: var(--gold); font-size: clamp(3.2rem, 6vw, 5rem); font-weight: 790; line-height: .92; letter-spacing: -.04em; }
+    .demo p + p { margin-top: 16px; }
+    .demo p span { display: block; margin-bottom: 4px; color: var(--white); font-size: .9rem; font-weight: 650; }
+    .demo .source { padding: 8px 12px; border-left: 2px solid var(--gold); background: var(--background); }
+    .principle-text > p { max-width: 43ch; font-size: 1.08rem; }
+    .principle-text > p + p { margin-top: 16px; }
+    .model-blocks { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-block: 20px; }
+    .model-blocks span { height: 22px; background: var(--background); border: 1px solid #4b5c6e; border-radius: 2px; transition: background-color .18s ease, border-color .18s ease; }
+    .model-blocks .used, .principle-graphic[data-mode="dense"] .model-blocks span { background: var(--gold); border-color: var(--gold); }
+    .research .stat { color: var(--gold); font: 600 clamp(3.2rem, 6vw, 5rem)/.92 var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
     .research .stat-label { margin-top: 8px; color: var(--white); font-weight: 700; }
     .research-summary { margin-top: 15px; }
     .research-summary a { display: inline-block; margin-top: 13px; color: var(--white); }
@@ -80,10 +140,10 @@
     .people div { padding: 12px 14px 15px 0; border-top: 1px solid var(--border); }
     .people dt { font-weight: 720; }
     .people dd { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
-    .formats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .format { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(20px, 3.5vw, 36px); border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
-    .format img { width: 100%; height: auto; aspect-ratio: 16 / 9; margin-bottom: 20px; border: 1px solid var(--border); border-radius: 8px; }
-    .format .type { margin-bottom: 12px; color: var(--gold); font-weight: 700; }
+    .formats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); }
+    .format { display: flex; flex-direction: column; align-items: flex-start; }
+    .format img { width: 100%; height: auto; aspect-ratio: 16 / 9; margin-bottom: 20px; border: 1px solid var(--border); border-radius: 4px; }
+    .format .type { margin-bottom: 8px; color: var(--muted); font: .82rem/1.6 var(--mono); }
     .format p { margin: 12px 0 20px; }
     .format .actions { margin-top: auto; gap: 10px 16px; }
     .callout { display: flex; justify-content: space-between; gap: 24px; align-items: end; }
@@ -92,7 +152,7 @@
     .site-foot a { text-decoration: none; }
     @media (max-width: 840px) {
       .hero { grid-template-columns: 1fr; }
-      .hero-art { max-width: 660px; }
+      .model-navigator { width: 100%; max-width: 660px; }
       .section-head, .callout { align-items: start; flex-direction: column; }
       .overview, .research { grid-template-columns: 1fr; }
     }
@@ -102,7 +162,16 @@
       .wordmark img { width: 112px; }
       nav { gap: 12px 20px; }
       .team-layout, .formats { grid-template-columns: 1fr; }
+      .model-navigator figcaption { padding-bottom: 4px; }
+      .route-visual { min-height: 0; aspect-ratio: auto; }
+      .route-art { position: relative; width: min(93%, 340px); }
+      .route-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; padding: 4px 0 12px; }
+      .route-link { position: static; padding-inline: 8px; }
+      .query-readout { min-height: 68px; }
       .site-foot .wrap { align-items: flex-start; flex-direction: column; padding-block: 14px; gap: 3px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
@@ -114,6 +183,7 @@
       </a>
       <nav aria-label="Разделы сайта">
         <a href="#presentation">О модели</a>
+        <a href="#principle">Как работает</a>
         <a href="#results">Результаты</a>
         <a href="#materials">Презентации</a>
         <a href="#team">Команда</a>
@@ -123,45 +193,100 @@
   </header>
   <main class="wrap">
     <div class="hero">
-      <div>
+      <div class="hero-copy">
         <h1><span class="model-name">TOPOS</span>
           <span class="model-type">Разреженная языковая модель</span></h1>
         <p>Команда Tenrise разрабатывает TOPOS для ответов по внутренним документам. Цель проекта — сократить объём вычислений при обработке запроса и сохранить качество ответов.</p>
         <p class="status">Обучили опытную модель mT-0.</p>
         <div class="actions">
-          <a class="button" href="#presentation">Что делает TOPOS</a>
+          <a class="button" href="#model-navigator">Исследовать модель ↓</a>
           <a class="contact-link" href="#materials">Смотреть презентации</a>
         </div>
       </div>
-      <figure class="hero-art">
-        <img src="assets/tenrise-hero.webp" width="1200" height="800" alt="Свет проходит через полупрозрачные листы">
+      <figure class="model-navigator" id="model-navigator" aria-labelledby="model-nav-caption">
+        <figcaption id="model-nav-caption"><strong>Карта TOPOS</strong><span>Выберите, что хотите узнать</span></figcaption>
+        <div class="route-visual">
+          <div class="route-art" aria-hidden="true">
+            <img src="assets/topos-navigator.webp" width="840" height="840" alt="" fetchpriority="high">
+            <span class="route-ray"></span>
+            <span class="route-lens"></span>
+          </div>
+          <div class="route-links">
+            <a class="route-link" data-route="overview" data-query="Что делает TOPOS?" href="#presentation">Задачи</a>
+            <a class="route-link" data-route="principle" data-query="Как работает разреженная модель?" href="#principle">Принцип работы</a>
+            <a class="route-link" data-route="results" data-query="Что показали испытания?" href="#results">Испытания</a>
+            <a class="route-link" data-route="materials" data-query="Где посмотреть презентации?" href="#materials">Презентации</a>
+          </div>
+        </div>
+        <div class="query-readout" hidden aria-hidden="true"><span>Запрос ›</span><output>Ожидает выбора на карте</output></div>
       </figure>
     </div>
     <section class="section" id="presentation" aria-labelledby="presentation-title">
       <div class="section-head">
-        <h2 id="presentation-title">Ответы по документации</h2>
+        <h2 id="presentation-title" tabindex="-1">Ответы по документации</h2>
       </div>
       <div class="overview">
         <div class="overview-text">
           <p>TOPOS рассчитан на ситуации, когда ответ уже есть в базе знаний команды. Сотрудник задаёт вопрос обычным языком и получает краткий ответ со ссылкой на документ, по которому его можно проверить.</p>
-          <ul class="scenarios">
-            <li><strong>Разработка</strong> Найти шаги релиза или настройки сервиса.</li>
-            <li><strong>Поддержка</strong> Сверить ответ клиенту с внутренней инструкцией.</li>
-            <li><strong>Новые сотрудники</strong> Узнать, как устроен рабочий процесс.</li>
-          </ul>
         </div>
         <figure class="demo">
-          <figcaption>Пример будущего сценария</figcaption>
-          <p><span>Вопрос</span>Где найти инструкцию по откату релиза?</p>
-          <p><span>Ответ</span>Откройте раздел «Откат» в регламенте релизов. Там перечислены проверки перед возвратом к предыдущей версии.</p>
-          <p class="source"><span>Документ</span>Регламент релизов → Откат</p>
+          <figcaption>Учебные примеры</figcaption>
+          <fieldset class="choices" id="scenario-choices" hidden>
+            <legend class="visually-hidden">Сценарий работы с документацией</legend>
+            <label><input type="radio" name="scenario" value="engineering" checked><span>Разработка</span></label>
+            <label><input type="radio" name="scenario" value="support"><span>Поддержка</span></label>
+            <label><input type="radio" name="scenario" value="onboarding"><span>Новые сотрудники</span></label>
+          </fieldset>
+          <div aria-live="polite">
+            <div class="demo-panel" id="scenario-engineering">
+              <p><span>Вопрос</span>Где найти инструкцию по откату релиза?</p>
+              <p><span>Ответ</span>Откройте раздел «Откат» в регламенте релизов. Там перечислены проверки перед возвратом к предыдущей версии.</p>
+              <p class="source"><span>Документ</span>Регламент релизов → Откат</p>
+            </div>
+            <div class="demo-panel" id="scenario-support" hidden>
+              <p><span>Вопрос</span>Что ответить клиенту, если письмо для сброса пароля не пришло?</p>
+              <p><span>Ответ</span>Попросите проверить папку «Спам». Если письма нет, проверьте адрес аккаунта и повторите отправку.</p>
+              <p class="source"><span>Документ</span>Справочник поддержки → Восстановление доступа</p>
+            </div>
+            <div class="demo-panel" id="scenario-onboarding" hidden>
+              <p><span>Вопрос</span>Как новому сотруднику получить доступ к тестовой среде?</p>
+              <p><span>Ответ</span>Создайте заявку в службе поддержки и укажите команду, проект и нужную роль. Заявку подтверждает руководитель команды.</p>
+              <p class="source"><span>Документ</span>Руководство для новых сотрудников → Доступы</p>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="principle" aria-labelledby="principle-title">
+      <div class="section-head">
+        <h2 id="principle-title" tabindex="-1">Как работает разреженность</h2>
+      </div>
+      <div class="overview">
+        <div class="principle-text">
+          <p>Плотная модель использует все блоки на каждом шаге обработки. Разреженная задействует часть блоков в зависимости от входных данных.</p>
+          <p>Мы проверяем, сколько вычислений можно сэкономить при заданном качестве ответа.</p>
+        </div>
+        <figure class="principle-graphic">
+          <figcaption>Условная схема работы</figcaption>
+          <fieldset class="choices" id="model-choices" hidden>
+            <legend class="visually-hidden">Тип модели</legend>
+            <label><input type="radio" name="model" value="dense"><span>Плотная модель</span></label>
+            <label><input type="radio" name="model" value="sparse" checked><span>Разреженная модель</span></label>
+          </fieldset>
+          <div class="model-blocks" aria-hidden="true">
+            <span></span><span class="used"></span><span></span><span></span><span></span><span></span>
+            <span></span><span class="used"></span><span></span><span></span><span class="used"></span><span></span>
+            <span></span><span></span><span></span><span></span><span class="used"></span><span></span>
+          </div>
+          <p id="model-description" aria-live="polite">Активна часть блоков</p>
         </figure>
       </div>
     </section>
 
     <section class="section" id="results" aria-labelledby="results-title">
       <div class="section-head">
-        <h2 id="results-title">Результаты испытаний</h2>
+        <h2 id="results-title" tabindex="-1">Результаты испытаний</h2>
       </div>
       <div class="research">
         <div>
@@ -171,8 +296,6 @@
           <p class="research-summary"><a href="#materials">Подробнее в презентациях проекта</a></p>
         </div>
         <div class="research-note">
-          <h3>Что значит «разреженная»</h3>
-          <p>При обработке запроса задействуется часть модели. Проверяем, сколько вычислений можно сэкономить при заданном качестве ответа.</p>
           <h3>Следующий этап</h3>
           <p>В пилоте сравним долю ответов без правок, время и стоимость ответа на одинаковых вопросах по документации. Дальше хотим подключать TOPOS к рабочим сервисам через API.</p>
         </div>
@@ -181,7 +304,7 @@
 
     <section class="section" id="materials" aria-labelledby="materials-title">
       <div class="section-head">
-        <h2 id="materials-title">Презентации проекта</h2>
+        <h2 id="materials-title" tabindex="-1">Презентации проекта</h2>
       </div>
       <div class="formats">
         <article class="format">
@@ -237,5 +360,107 @@
     </div>
   </footer>
 
+  <script>
+    const navigatorFigure = document.querySelector('.model-navigator');
+    const routeVisual = navigatorFigure.querySelector('.route-visual');
+    const queryReadout = navigatorFigure.querySelector('.query-readout');
+    const queryText = queryReadout.querySelector('output');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const idleText = queryText.textContent;
+    let activeRoute = null;
+    let pendingFrame = 0;
+    let pendingScroll = 0;
+
+    function cancelRoute() {
+      if (!activeRoute) return;
+      cancelAnimationFrame(pendingFrame);
+      clearTimeout(pendingScroll);
+      activeRoute.classList.remove('is-active');
+      activeRoute = null;
+      delete routeVisual.dataset.route;
+      routeVisual.classList.remove('is-traveling');
+      queryText.textContent = idleText;
+    }
+
+    function openSection(link, target, animate) {
+      const heading = document.getElementById(target.getAttribute('aria-labelledby'));
+      cancelRoute();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      heading.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: animate ? 'smooth' : 'instant' });
+    }
+
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href]');
+      if (!link || event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!link.matches('.route-link')) {
+        cancelRoute();
+        return;
+      }
+
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target) return;
+      event.preventDefault();
+      cancelRoute();
+      if (reducedMotion.matches) {
+        openSection(link, target, false);
+        return;
+      }
+
+      activeRoute = link;
+      link.classList.add('is-active');
+      const query = link.dataset.query;
+      const started = performance.now();
+      queryText.textContent = '';
+
+      function typeQuery(now) {
+        const progress = Math.min((now - started) / 420, 1);
+        queryText.textContent = query.slice(0, Math.ceil(query.length * progress));
+        if (progress < 1) {
+          pendingFrame = requestAnimationFrame(typeQuery);
+          return;
+        }
+        routeVisual.dataset.route = link.dataset.route;
+        routeVisual.classList.add('is-traveling');
+        pendingScroll = setTimeout(() => openSection(link, target, true), 400);
+      }
+
+      pendingFrame = requestAnimationFrame(typeQuery);
+    });
+
+    window.addEventListener('popstate', cancelRoute);
+    window.addEventListener('hashchange', cancelRoute);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') cancelRoute();
+    });
+    queryReadout.hidden = reducedMotion.matches;
+    reducedMotion.addEventListener('change', () => {
+      cancelRoute();
+      queryReadout.hidden = reducedMotion.matches;
+    });
+
+    const scenarioChoices = document.getElementById('scenario-choices');
+    const scenarios = document.querySelectorAll('.demo-panel');
+    function showScenario() {
+      const selected = scenarioChoices.querySelector('input:checked').value;
+      scenarios.forEach(panel => { panel.hidden = panel.id !== 'scenario-' + selected; });
+    }
+    scenarioChoices.addEventListener('change', showScenario);
+    showScenario();
+    scenarioChoices.hidden = false;
+
+    const modelChoices = document.getElementById('model-choices');
+    const principleGraphic = document.querySelector('.principle-graphic');
+    const modelDescription = document.getElementById('model-description');
+    function showModel() {
+      const selected = modelChoices.querySelector('input:checked').value;
+      principleGraphic.dataset.mode = selected;
+      modelDescription.textContent = selected === 'dense' ? 'Активны все блоки' : 'Активна часть блоков';
+    }
+    modelChoices.addEventListener('change', showModel);
+    showModel();
+    modelChoices.hidden = false;
+  </script>
 </body>
 </html>
